@@ -1,0 +1,35 @@
+rules:
+  # 本机和局域网
+  - GEOSITE,private,DIRECT
+  - GEOIP,LAN,DIRECT,no-resolve
+
+  # 飞书及飞书文档
+  - DOMAIN-SUFFIX,feishu.cn,DIRECT
+  - DOMAIN-SUFFIX,feishu.net,DIRECT
+  - DOMAIN-SUFFIX,feishucdn.com,DIRECT
+  - DOMAIN-SUFFIX,feishuimg.com,DIRECT
+  - DOMAIN-SUFFIX,feishuapp.cn,DIRECT
+  - DOMAIN-SUFFIX,larkoffice.com,DIRECT
+  - GEOSITE,feishu,DIRECT
+
+  # 境外 AI、视频、开发平台和通信
+  - DOMAIN-SUFFIX,chatgpt.com,Proxy
+  - DOMAIN-SUFFIX,openai.com,Proxy
+  - DOMAIN-SUFFIX,youtube.com,Proxy
+  - DOMAIN-SUFFIX,youtu.be,Proxy
+  - DOMAIN-SUFFIX,ytimg.com,Proxy
+  - DOMAIN-SUFFIX,googlevideo.com,Proxy
+  - GEOSITE,openai,Proxy
+  - GEOSITE,category-ai-!cn,Proxy
+  - GEOSITE,youtube,Proxy
+  - GEOSITE,github,Proxy
+  - GEOSITE,telegram,Proxy
+
+  # Apple 和 Microsoft 的中国区服务、国内域名和 IP
+  - GEOSITE,apple-cn,DIRECT
+  - GEOSITE,microsoft@cn,DIRECT
+  - GEOSITE,cn,DIRECT
+  - GEOIP,CN,DIRECT,no-resolve
+
+  # 其他连接
+  - MATCH,Proxy
